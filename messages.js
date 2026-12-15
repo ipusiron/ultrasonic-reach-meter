@@ -29,7 +29,7 @@
       "helpFrequencyNote": "両テストの対象周波数は異なります。8・10・12・13・17.5kHzは耳のテストだけで使うため、結果表の端末側は「未測定」と表示されます。",
       "title": "Ultrasonic Reach Meter",
       "description": "聞こえない音でも、端末は出して拾えることがあります。端末の到達と耳の回答を、分けて確かめます。",
-      "theme": "明暗を切り替える",
+      "theme": "ダークモード",
       "language": "Switch to English",
       "help": "使い方",
       "close": "閉じる",
@@ -322,7 +322,7 @@
       "title": "Ultrasonic Reach Meter",
       "description": "A device may emit and pick up sounds you cannot hear. Compare its reach with your own " +
         "responses.",
-      "theme": "Switch theme",
+      "theme": "Dark mode",
       "language": "日本語に切り替える",
       "help": "Help",
       "close": "Close",
