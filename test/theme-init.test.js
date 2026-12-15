@@ -51,3 +51,17 @@ test('index.html loads theme-init.js in <head> after style.css, without defer', 
   assert.ok(head.indexOf('theme-init.js') < head.indexOf('app.js'));
   assert.match(read('app.js'), /let theme = document\.documentElement\.dataset\.theme === 'light' \? 'light' : 'dark';/);
 });
+
+test('Only supported stored languages override the browser preference', () => {
+  const app = read('app.js');
+  const source = app.slice(app.indexOf('let language ='), app.indexOf('let theme ='));
+  const pick = (value, language) => vm.runInNewContext(source + '\nlanguage;', {
+    stored: () => value, navigator: { language }
+  });
+  for (const invalid of [null, 'constructor', '__proto__', 'en-US']) {
+    assert.equal(pick(invalid, 'ja-JP'), 'ja');
+    assert.equal(pick(invalid, 'en-US'), 'en');
+  }
+  assert.equal(pick('en', 'ja-JP'), 'en');
+  assert.equal(pick('ja', 'en-US'), 'ja');
+});

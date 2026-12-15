@@ -8,8 +8,10 @@
   const prefix = 'ultrasonic-reach-meter.';
   function stored(key) { try { return localStorage.getItem(prefix + key); } catch (_) { return null; } }
   function save(key, value) { try { localStorage.setItem(prefix + key, value); } catch (_) { /* Optional preference. */ } }
-  let language = stored('lang') || (navigator.language.startsWith('ja') ? 'ja' : 'en');
-  if (!messages[language]) language = 'ja';
+  let language = stored('lang');
+  if (language !== 'ja' && language !== 'en') {
+    language = navigator.language.startsWith('ja') ? 'ja' : 'en';
+  }
   /* theme-init.js has already set data-theme in <head> from the saved choice, so start-up reads it back. */
   let theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   let busy = false;
@@ -181,6 +183,8 @@
 
   function render(speak = true) {
     document.documentElement.lang = language;
+    $('lang-toggle').lang = language === 'ja' ? 'en' : 'ja';
+    $('theme-toggle').setAttribute('aria-pressed', String(theme === 'dark'));
     document.documentElement.dataset.theme = theme;
     document.body.dataset.busy = busy ? 'true' : 'false';
     document.querySelectorAll('[data-i18n]').forEach(node => { core.writeText(node, t(node.dataset.i18n)); });
